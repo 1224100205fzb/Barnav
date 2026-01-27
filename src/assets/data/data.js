@@ -1,7 +1,5 @@
-const navbarLinks = [
-  { id: 1, name: "Home", title: "Inicio", url: "/home" },
-  { id: 2, name: "About", title: "Novedades", url: "/about" },
-  { id: 3, name: "courses", title: "Radio", url: "/courses" }
+export const navbarLinks = [
+  { id: 1, title: "Inicio", url: "/" },
+  { id: 2, title: "Novedades", url: "/novedades" },
+  { id: 3, title: "Radio", url: "/radio" },
 ];
-
-export { navbarLinks }; //
