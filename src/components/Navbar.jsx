@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { CiSearch } from "react-icons/ci";
 import { FaMusic } from "react-icons/fa";
 import { MdMenu } from "react-icons/md";
 import { PiShoppingCartLight } from "react-icons/pi";
 import MenuResponsivo from "./MenuResponsivo";
 
-const Navbar = ({ navbarLinks }) => {
+const Navbar = () => {
   const [abierto, setAbierto] = useState(false); 
 
   return (
@@ -19,18 +20,20 @@ const Navbar = ({ navbarLinks }) => {
             <p className='text-secondary'>Canciones</p>
           </div>
 
-          {/* Sección Menú Escritorio */}
-          <div className="hidden md:block">
-            <ul className="flex items-center gap-7 text-gray-600">
-              {navbarLinks.map((item) => (
-                <li key={item.id}>
-                  <a href={item.url} className="inline-block py-1 px-3 hover:text-primary">
-                    {item.title}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
+          {/* Sección Menú Escritorio - Corregida para horizontal y visible */}
+<div className="hidden md:block">
+  <ul className="flex flex-row items-center gap-8 font-bold text-slate-700 uppercase">
+    <li>
+      <Link to="/" className="hover:text-primary duration-300">Inicio</Link>
+    </li>
+    <li>
+      <Link to="/novedades" className="hover:text-primary duration-300">Novedades</Link>
+    </li>
+    <li>
+      <Link to="/radio" className="hover:text-primary duration-300">Radio</Link>
+    </li>
+  </ul>
+</div>
 
           {/* Sección Iconos */}
           <div className="flex items-center gap-4">
@@ -52,7 +55,7 @@ const Navbar = ({ navbarLinks }) => {
         </div>
       </nav>
       {/* Invocación del menú responsivo */}
-      <MenuResponsivo open={abierto} navbarLinks={navbarLinks} />
+      <MenuResponsivo open={abierto} setOpen={setAbierto} />
     </>
   );
 };

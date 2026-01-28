@@ -1,23 +1,21 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import { navbarLinks } from './assets/data/data';
-import Navbar from './components/Navbar';
 import Home from "./components/secciones/Home";
 import Novedades from "./components/secciones/Novedades";
 import Radio from "./components/secciones/Radio";
+import Navbar from "./components/Navbar";
 
-const App = () => {
+function App() {
   return (
-    <div className='overflow-x-hidden'>
-      <BrowserRouter>
-        <Navbar navbarLinks={navbarLinks} />
-        <Routes>
-          <Route path="/" element={<Home />} /> 
-          <Route path="/novedades" element={<Novedades />} />
-          <Route path="/radio" element={<Radio />} />
-        </Routes>
-      </BrowserRouter>
-    </div>
+    <BrowserRouter>
+      <Navbar />
+      <Routes>
+        {/* Aquí es donde se conectan los botones con los archivos */}
+        <Route path="/" element={<Home />} />
+        <Route path="/novedades" element={<Novedades />} />
+        <Route path="/radio" element={<Radio />} />
+      </Routes>
+    </BrowserRouter>
   );
-};
+}
 
 export default App;
